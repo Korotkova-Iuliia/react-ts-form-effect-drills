@@ -1,3 +1,4 @@
+import styles from './Promocode.module.css';
 export function Promocode() {
   const handleFormSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -13,7 +14,7 @@ export function Promocode() {
   };
 
   return (
-    <form onSubmit={handleFormSubmit}>
+    <form className={styles.page} onSubmit={handleFormSubmit}>
       <input type="text" name="promoCode" />
       <button type="submit">Apply</button>
     </form>
