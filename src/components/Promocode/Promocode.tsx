@@ -1,0 +1,21 @@
+export function Promocode() {
+  const handleFormSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    console.dir(form.elements);
+    const formData = new FormData(form);
+    const promoCode = formData.get('promoCode') as string;
+
+    console.log('Promo code:', promoCode);
+    form.reset();
+  };
+
+  return (
+    <form onSubmit={handleFormSubmit}>
+      <input type="text" name="promoCode" />
+      <button type="submit">Apply</button>
+    </form>
+  );
+}

@@ -1,0 +1,16 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex-grow: 1;
+  padding: 8px 12px;
+  font: inherit;
+}
