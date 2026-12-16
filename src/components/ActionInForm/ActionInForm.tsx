@@ -8,10 +8,17 @@ export function ActionInForm() {
 
   return (
     <div className={styles.page}>
-      <form className={styles.page} action={handleFormSubmit}>
-        <input type="text" name="author" defaultValue="Guest" />
-        <input type="text" name="comment" />
-        <button type="submit">Send</button>
+      <form className={styles.form} action={handleFormSubmit}>
+        <input
+          className={styles.input}
+          type="text"
+          name="author"
+          defaultValue="Guest"
+        />
+        <input className={styles.input} type="text" name="comment" />
+        <button className={styles.button} type="submit">
+          Send
+        </button>
       </form>
     </div>
   );

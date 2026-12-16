@@ -15,8 +15,10 @@ export function Promocode() {
 
   return (
     <form className={styles.page} onSubmit={handleFormSubmit}>
-      <input type="text" name="promoCode" />
-      <button type="submit">Apply</button>
+      <input className={styles.input} type="text" name="promoCode" />
+      <button className={styles.button} type="submit">
+        Apply
+      </button>
     </form>
   );
 }

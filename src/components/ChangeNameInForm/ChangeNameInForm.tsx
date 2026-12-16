@@ -32,7 +32,9 @@ export function ChangeNameInForm() {
       <h1 className={styles.greeting}>Hello, {displayName}</h1>
       <form className={styles.form} action={handleFormSubmit}>
         <input className={styles.input} type="text" name="displayName" />
-        <button type="submit">Save</button>
+        <button className={styles.button} type="submit">
+          Save
+        </button>
       </form>
     </div>
   );

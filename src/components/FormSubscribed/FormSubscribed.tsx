@@ -14,7 +14,9 @@ export function FormSubscribed() {
       <h1>Newsletter</h1>
       <form className={styles.form} onSubmit={handleFormSubmit}>
         <input className={styles.input} type="text" name="email" />
-        <button type="submit">Submit</button>
+        <button className={styles.button} type="submit">
+          Submit
+        </button>
       </form>
     </div>
   );
