@@ -13,6 +13,8 @@ import { RadioElementForm } from '../ElementForm/ElementForm';
 import { CheckBox } from '../ElementForm/ElementForm';
 import { Select } from '../ElementForm/ElementForm';
 import { Comment } from '../ElementForm/ElementForm';
+import { ControlElement } from '../ControlElement/ControlElement';
+import { ControlElementName } from '../ControlElementName/ControlElementName';
 
 export function App() {
   const [order, setOrder] = useState<OrderData | null>(null);
@@ -42,6 +44,8 @@ export function App() {
       <CheckBox />
       <Select />
       <Comment />
+      <ControlElement />
+      <ControlElementName />
     </div>
   );
 }
