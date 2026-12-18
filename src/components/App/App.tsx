@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { Toaster } from 'sonner';
 
 import styles from './App.module.css';
 import type { OrderData } from '../../types/orderData';
+import type { Article } from '../../types/article';
 
 import { Promocode } from '../Promocode/Promocode';
 import { FormSubscribed } from '../FormSubscribed/FormSubscribed';
@@ -16,9 +18,32 @@ import { Comment } from '../ElementForm/ElementForm';
 import { ControlElement } from '../ControlElement/ControlElement';
 import { ControlElementName } from '../ControlElementName/ControlElementName';
 
-export function App() {
-  const [order, setOrder] = useState<OrderData | null>(null);
+import { SearchForm } from '../SearchForm/SearchForm';
+import { fetchArticles } from '../../services/articleService';
+import { ArticleList } from '../../components/ArticleList/ArticleList';
 
+export function App() {
+  // Seach topic
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+
+  const searchArticles = async (topic: string) => {
+    setArticles([]);
+    setIsLoading(true);
+    setIsError(false);
+    try {
+      const data = await fetchArticles(topic);
+      setArticles(data);
+    } catch {
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Order
+  const [order, setOrder] = useState<OrderData | null>(null);
   const placeOrder = (newOrder: OrderData) => {
     setOrder(newOrder);
     console.log('New Order:', newOrder);
@@ -26,6 +51,13 @@ export function App() {
 
   return (
     <div className={styles.page}>
+      <>
+        <SearchForm onSearch={searchArticles} />
+        {isLoading && <p>Loading articles...</p>}
+        {isError && <p>Something went wrong...</p>}
+        {articles.length > 0 && <ArticleList articles={articles} />}
+        <Toaster />
+      </>
       <>
         <h1>Tacos With Lime</h1>
         <OrderForm onOrder={placeOrder} />
@@ -46,6 +78,7 @@ export function App() {
       <Comment />
       <ControlElement />
       <ControlElementName />
+      <Toaster />
     </div>
   );
 }
