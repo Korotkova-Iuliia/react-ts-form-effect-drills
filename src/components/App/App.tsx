@@ -17,6 +17,7 @@ import { Select } from '../ElementForm/ElementForm';
 import { Comment } from '../ElementForm/ElementForm';
 import { ControlElement } from '../ControlElement/ControlElement';
 import { ControlElementName } from '../ControlElementName/ControlElementName';
+import { UseEffectComponent } from '../UseEffect/UseEffect';
 
 import { SearchForm } from '../SearchForm/SearchForm';
 import { fetchArticles } from '../../services/articleService';
@@ -67,6 +68,7 @@ export function App() {
           </p>
         )}
       </>
+      <UseEffectComponent />
       <Promocode />
       <FormSubscribed />
       <ActionInForm />
