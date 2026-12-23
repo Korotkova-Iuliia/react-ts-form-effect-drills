@@ -18,12 +18,33 @@ import { Comment } from '../ElementForm/ElementForm';
 import { ControlElement } from '../ControlElement/ControlElement';
 import { ControlElementName } from '../ControlElementName/ControlElementName';
 import { UseEffectComponent } from '../UseEffect/UseEffect';
+import { Modal } from '../ModalComponent/ModalComponent';
+import { Form } from '../Form/Form';
 
 import { SearchForm } from '../SearchForm/SearchForm';
 import { fetchArticles } from '../../services/articleService';
 import { ArticleList } from '../../components/ArticleList/ArticleList';
 
 export function App() {
+  //handleSubmit FormData
+
+  // const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  //   event.preventDefault();
+  //   const form = event.currentTarget;
+
+  //   const formData = new FormData(form);
+  //   const username = formData.get('username');
+  //   console.log('Username:', username);
+
+  //   form.reset();
+  // };
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
   // Seach topic
   const [articles, setArticles] = useState<Article[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -52,6 +73,17 @@ export function App() {
 
   return (
     <div className={styles.page}>
+      <Form />
+      <>
+        <button type="button" onClick={() => setIsModalOpen(true)}>
+          Contact us
+        </button>
+        {isModalOpen && (
+          <Modal title="Contact us" onClose={closeModal}>
+            <p>Write to hello@example.com and we will reply within a day.</p>
+          </Modal>
+        )}
+      </>
       <>
         <SearchForm onSearch={searchArticles} />
         {isLoading && <p>Loading articles...</p>}
